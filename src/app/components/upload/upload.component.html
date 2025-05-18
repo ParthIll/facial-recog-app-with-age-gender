@@ -1,0 +1,16 @@
+<div class="upload-container">
+  <input type="file" (change)="onImageUpload($event)" />
+  <canvas #uploadCanvas></canvas>
+</div>
+<div class="detected-info">
+  <h3>Detected Faces</h3>
+  <ul *ngIf="detectedFaces.length > 0; else noFaces">
+    <li *ngFor="let face of detectedFaces">
+      <strong>Gender:</strong> {{ face.gender }} ({{ (face.genderProbability * 100).toFixed(1) }}%)<br>
+      <strong>Age:</strong> {{ face.age | number:'1.0-0' }}
+    </li>
+  </ul>
+  <ng-template #noFaces>
+    <p>No faces detected.</p>
+  </ng-template>
+</div>

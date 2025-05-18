@@ -1,0 +1,23 @@
+<div class="webcam-detected-container">
+  <div class="webcam-container">
+    <video #videoElement autoplay muted class="webcam-feed"></video>
+    <canvas #canvasElement class="overlay"></canvas>
+  </div>
+  <div class="detected-info">
+    <h3>Detected Faces</h3>
+    <ul *ngIf="detectedFaces.length > 0; else noFaces">
+      <li *ngFor="let face of detectedFaces; let i = index">
+        <strong>Face {{ i + 1 }}</strong><br>
+        <strong>Gender:</strong> {{ face.gender }} ({{ (face.genderProbability * 100).toFixed(1) }}%)<br>
+        <strong>Age:</strong> {{ face.age }}
+      </li>
+    </ul>
+    <ng-template #noFaces>
+      <p>No faces detected.</p>
+    </ng-template>
+  </div>
+</div>
+<div class="controls button-container">
+  <button class="start-webcam-btn" (click)="startWebcam()" [disabled]="isStreaming">Start Webcam</button>
+  <button class="stop-webcam-btn" (click)="stopWebcam()" [disabled]="!isStreaming">Stop Webcam</button>
+</div>

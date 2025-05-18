@@ -1,0 +1,186 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap'); // Import Poppins font
+
+* {
+  font-family: 'Poppins', sans-serif; // Apply the font globally
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.webcam-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center; // Center the container horizontally
+  justify-content: center; // Center the content vertically
+  margin-top: 20px;
+  position: relative;
+  width: 100%; // Ensure the container spans the full width
+  text-align: center; // Ensure child elements are centered
+
+  .webcam-feed {
+    display: block; // Ensure the video feed is treated as a block element
+    margin: 0 auto; // Center the video feed horizontally
+    width: 100%;
+    max-width: 640px;
+    border: 2px solid #ccc;
+    border-radius: 8px;
+  }
+
+  .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-width: 640px;
+    pointer-events: none;
+  }
+
+  .controls {
+    display: flex;
+    flex-direction: column; // Stack buttons vertically
+    align-items: center; // Center buttons horizontally
+    width: 100%;
+    max-width: 640px;
+    margin-top: 20px;
+    gap: 10px;
+
+    button {
+      background-color: #007bff; // Blue color for buttons
+      color: white;
+      border: none;
+      border-radius: 50px; // Fully rounded buttons
+      padding: 15px 30px; // Add padding inside the buttons
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      font-weight: 600; // Make button text bold
+
+      &:hover {
+        background-color: #0056b3; // Darker blue on hover
+      }
+
+      &:disabled {
+        background-color: #cccccc;
+        cursor: not-allowed;
+      }
+    }
+  }
+}
+
+.button-container {
+  display: flex;
+  justify-content: center; // Center buttons horizontally
+  gap: 15px; // Add spacing between buttons
+  margin-top: 20px; // Add spacing below the webcam feed
+
+  button {
+    background-color: #007bff; // Blue color for buttons
+    color: white;
+    border: none;
+    border-radius: 50px; // Fully rounded buttons
+    padding: 15px 30px; // Add padding inside the buttons
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-weight: 600; // Make button text bold
+
+    &:hover {
+      background-color: #0056b3; // Darker blue on hover
+    }
+
+    &:disabled {
+      background-color: #cccccc;
+      cursor: not-allowed;
+    }
+  }
+}
+
+.detected-info {
+  text-align: center; // Center the text
+  margin-top: 20px; // Add spacing above the section
+
+  h3 {
+    margin-bottom: 10px; // Add spacing below the heading
+    font-weight: 600; // Make the heading bold
+    font-size: 20px; // Increase font size for the heading
+  }
+
+  ul {
+    list-style: none; // Remove bullet points
+    padding: 0;
+    font-size: 16px; // Adjust font size for list items
+  }
+
+  li {
+    margin-bottom: 10px; // Add spacing between detected face entries
+  }
+
+  p {
+    margin-top: 10px; // Add spacing for "No faces detected" text
+    font-size: 16px; // Adjust font size for "No faces detected" text
+  }
+}
+
+// Media queries for responsiveness
+@media (max-width: 768px) {
+  .webcam-container {
+    .webcam-feed {
+      max-width: 100%; // Adjust video feed width for smaller screens
+    }
+
+    .controls {
+      button {
+        padding: 10px 20px; // Reduce button size for smaller screens
+        font-size: 14px;
+      }
+    }
+  }
+
+  .webcam-detected-container {
+    flex-direction: column; // Stack webcam feed and detected faces vertically
+    align-items: center; // Center items horizontally
+    gap: 10px; // Reduce spacing for smaller screens
+  }
+
+  .detected-info {
+    text-align: center; // Center text for smaller screens
+    max-width: 100%; // Allow full width for smaller screens
+  }
+}
+
+.webcam-detected-container {
+  display: flex;
+  justify-content: center; // Center the entire container horizontally
+  align-items: flex-start; // Align items to the top
+  gap: 20px; // Add spacing between the webcam feed and detected faces
+  margin-top: 20px;
+
+  .webcam-container {
+    // ...existing code...
+  }
+
+  .detected-info {
+    text-align: left; // Align text to the left
+    max-width: 300px; // Limit the width of the detected faces section
+    font-size: 16px;
+
+    h3 {
+      margin-bottom: 10px;
+      font-weight: 600;
+      font-size: 20px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin-bottom: 10px;
+    }
+
+    p {
+      margin-top: 10px;
+    }
+  }
+}

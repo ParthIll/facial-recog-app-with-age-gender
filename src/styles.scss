@@ -1,0 +1,34 @@
+@use 'bootstrap/scss/bootstrap';
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.webcam-container {
+  position: relative;
+  width: 100%;
+  max-width: 640px; // Limit the width to a reasonable size
+  height: 480px; // Set a fixed height for the container
+  margin: 0 auto; // Center the container
+  overflow: hidden;
+  background-color: #000; // Add a background color to make the video box visible
+}
+
+.webcam-feed {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%; // Ensure the video fills the container
+  height: 100%; // Ensure the video fully fills the container
+  object-fit: cover; // Maintain aspect ratio and cover the container
+  display: block; // Ensure the video is displayed
+}
+
+.overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%; // Match the height of the video
+}

@@ -1,0 +1,33 @@
+{
+  "compileOnSave": false,
+  "compilerOptions": {
+    "baseUrl": "./",
+    "outDir": "./dist/out-tsc",
+    "sourceMap": true,
+    "declaration": false,
+    "downlevelIteration": true,
+    "experimentalDecorators": true,
+    "moduleResolution": "node",
+    "importHelpers": true,
+    "target": "es2022",
+    "module": "es2022",
+    "lib": [
+      "es2022",
+      "dom"
+    ],
+    "types": ["node"], // Remove 'dom' as it is included by default
+    "typeRoots": [
+      "./node_modules/@types"
+    ], // Restrict type roots
+    "skipLibCheck": true, // Skip type checking for libraries
+    "forceConsistentCasingInFileNames": true,
+    "strict": true
+  },
+  "angularCompilerOptions": {
+    "strictTemplates": true
+  },
+  "exclude": [
+    "node_modules/@webgpu/types", // Exclude @webgpu/types
+    "node_modules/@vladmandic/face-api/src/types/webgpu.d.ts" // Exclude conflicting face-api types
+  ]
+}
