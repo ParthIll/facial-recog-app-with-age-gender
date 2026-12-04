@@ -1,42 +1,33 @@
 import { bootstrapApplication } from '@angular/platform-browser';
+// Use the TensorFlow.js instance bundled with face-api. Importing @tensorflow/tfjs
+// separately loads a second copy, and settings such as the WASM path never reach
+// the copy that actually runs the models.
+import * as faceapi from '@vladmandic/face-api';
 import { AppComponent } from './app/app.component';
-import * as tf from '@tensorflow/tfjs';
-import { setWasmPaths } from '@tensorflow/tfjs-backend-wasm';
 
-let isTensorFlowInitialized = false;
+// face-api's typings do not cover everything its bundled TensorFlow.js exports.
+const tf = faceapi.tf as any;
 
-async function initializeTensorFlow() {
-  if (isTensorFlowInitialized) {
-    console.log('TensorFlow.js is already initialized.');
-    return;
-  }
+async function initializeTensorFlow(): Promise<void> {
+  // Ensure the path matches the output path in angular.json
+  tf.setWasmPaths('/assets/tfjs-backend-wasm/');
 
-  try {
-    // Ensure the path matches the output path in angular.json
-    setWasmPaths('/assets/tfjs-backend-wasm/');
-    tf.disableDeprecationWarnings();
-    tf.env().set('WASM_HAS_SIMD_SUPPORT', true);
-    tf.env().set('WASM_HAS_MULTITHREAD_SUPPORT', true);
-    await tf.setBackend('wasm');
-    await tf.ready();
-    console.log(`TensorFlow.js initialized with backend: ${tf.getBackend()}`);
-    isTensorFlowInitialized = true;
-  } catch (error) {
-    console.error('Failed to initialize WASM backend. Falling back to WebGL:', error);
+  for (const backend of ['wasm', 'webgl', 'cpu']) {
     try {
-      await tf.setBackend('webgl');
-      await tf.ready();
-      console.log(`TensorFlow.js initialized with backend: ${tf.getBackend()}`);
-    } catch (webglError) {
-      console.error('Failed to initialize WebGL backend. Falling back to CPU:', webglError);
-      await tf.setBackend('cpu');
-      await tf.ready();
-      console.log(`TensorFlow.js initialized with backend: ${tf.getBackend()}`);
+      // setBackend resolves to false (rather than throwing) when a backend is unavailable
+      if (await tf.setBackend(backend)) {
+        await tf.ready();
+        console.log(`TensorFlow.js initialized with backend: ${tf.getBackend()}`);
+        return;
+      }
+    } catch (error) {
+      console.warn(`TensorFlow.js backend "${backend}" failed to initialize:`, error);
     }
   }
+  throw new Error('No TensorFlow.js backend is available.');
 }
 
-initializeTensorFlow().then(() => {
-  bootstrapApplication(AppComponent)
-    .catch(err => console.error(err));
-});
+initializeTensorFlow()
+  .catch(err => console.error(err))
+  .then(() => bootstrapApplication(AppComponent))
+  .catch(err => console.error(err));

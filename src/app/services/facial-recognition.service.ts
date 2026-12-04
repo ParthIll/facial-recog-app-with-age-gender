@@ -1,6 +1,5 @@
 import { Injectable } from '@angular/core';
 import * as faceapi from '@vladmandic/face-api';
-import * as tf from '@tensorflow/tfjs'; // Add this import
 
 @Injectable({
   providedIn: 'root'
@@ -15,7 +14,6 @@ export class FacialRecognitionService {
     }
 
     try {
-      await tf.ready(); // Ensure TensorFlow.js is ready
       const modelPath = '/assets/models';
       await faceapi.nets.tinyFaceDetector.loadFromUri(modelPath);
       await faceapi.nets.ageGenderNet.loadFromUri(modelPath);
@@ -24,6 +22,7 @@ export class FacialRecognitionService {
       this.modelsLoaded = true;
     } catch (error) {
       console.error('Error loading FaceAPI models:', error);
+      throw error; // Let the caller know detection cannot run
     }
   }
 

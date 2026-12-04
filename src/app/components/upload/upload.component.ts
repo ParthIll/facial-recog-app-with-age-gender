@@ -1,16 +1,15 @@
-import { Component, ChangeDetectorRef } from '@angular/core';
+import { Component, ChangeDetectorRef, ElementRef, ViewChild } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FacialRecognitionService } from '../../services/facial-recognition.service';
-import * as tf from '@tensorflow/tfjs'; // Add this import
 
 @Component({
   selector: 'app-upload',
   standalone: true,
   imports: [CommonModule], // Ensure CommonModule is imported
-  templateUrl: './upload.component.html',
-  styleUrls: ['./upload.component.css']
+  templateUrl: './upload.component.html'
 })
 export class UploadComponent {
+  @ViewChild('uploadCanvas', { static: true }) uploadCanvas!: ElementRef<HTMLCanvasElement>;
   detectedFaces: { age: number; gender: string; genderProbability: number }[] = [];
 
   constructor(private facialRecognitionService: FacialRecognitionService, private cdr: ChangeDetectorRef) {}
@@ -19,9 +18,14 @@ export class UploadComponent {
     const file = (event.target as HTMLInputElement).files?.[0];
     if (file) {
       const img = new Image();
-      img.src = URL.createObjectURL(file);
+      const url = URL.createObjectURL(file);
+      img.onerror = () => {
+        URL.revokeObjectURL(url);
+        console.error('The selected file could not be read as an image.');
+      };
       img.onload = async () => {
-        const canvas = document.createElement('canvas');
+        URL.revokeObjectURL(url);
+        const canvas = this.uploadCanvas.nativeElement;
 
         // Set canvas dimensions to match image dimensions
         canvas.width = img.width;
@@ -31,7 +35,7 @@ export class UploadComponent {
         context?.drawImage(img, 0, 0);
 
         try {
-          await tf.ready(); // Ensure TensorFlow.js is ready
+          await this.facialRecognitionService.loadModels();
           const detections = await this.facialRecognitionService.detectFaces(canvas);
 
           // Update detected face information
@@ -60,12 +64,11 @@ export class UploadComponent {
               context.fillText(`${genderText}, ${ageText}`, box.x, box.y - 10);
             }
           });
-
-          document.body.appendChild(canvas); // Append canvas to the DOM for display
         } catch (error) {
           console.error('Error detecting faces:', error);
         }
       };
+      img.src = url;
     }
   }
 }
